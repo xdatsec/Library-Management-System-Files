@@ -57,6 +57,7 @@
             // textalu
             // 
             textalu.AutoSize = true;
+            textalu.FlatStyle = FlatStyle.Flat;
             textalu.Font = new Font("Yu Gothic UI", 26.25F, FontStyle.Bold, GraphicsUnit.Point);
             textalu.Location = new Point(68, 9);
             textalu.Name = "textalu";

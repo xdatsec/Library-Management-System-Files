@@ -31,6 +31,7 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             pictureBox2 = new PictureBox();
             label1 = new Label();
+            progressBar1 = new ProgressBar();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             SuspendLayout();
             // 
@@ -47,11 +48,20 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Tahoma", 24F, FontStyle.Regular, GraphicsUnit.Point);
+            label1.ForeColor = SystemColors.ControlLight;
             label1.Location = new Point(303, 338);
             label1.Name = "label1";
             label1.Size = new Size(226, 39);
             label1.TabIndex = 2;
             label1.Text = "Alumni System";
+            // 
+            // progressBar1
+            // 
+            progressBar1.Location = new Point(255, 394);
+            progressBar1.Name = "progressBar1";
+            progressBar1.Size = new Size(321, 23);
+            progressBar1.TabIndex = 3;
+            progressBar1.Value = 1;
             // 
             // Form1
             // 
@@ -59,6 +69,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(0, 192, 0);
             ClientSize = new Size(800, 450);
+            Controls.Add(progressBar1);
             Controls.Add(label1);
             Controls.Add(pictureBox2);
             Name = "Form1";
@@ -72,5 +83,6 @@
 
         private PictureBox pictureBox2;
         private Label label1;
+        private ProgressBar progressBar1;
     }
 }

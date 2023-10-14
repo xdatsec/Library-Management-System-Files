@@ -27,22 +27,26 @@ namespace Alumni_App
 
             // Wire up the Shown event
             this.Shown += Form1_Shown;
+            progressBar1.Value = 100; // Set progress to 100%
         }
 
         private void Form1_Shown(object sender, EventArgs e)
         {
             // Set up the timer when Form1 is shown
             System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer();
-            timer.Interval = 2000; // 10 seconds (in milliseconds)
+            timer.Interval = 3000; // 10 seconds (in milliseconds)
             timer.Tick += Timer_Tick;
             timer.Start();
+
         }
 
         private void Timer_Tick(object sender, EventArgs e)
         {
+        
             this.Hide();
             System.Windows.Forms.Timer timer = (System.Windows.Forms.Timer)sender;
             timer.Stop();
+
 
             // Create Form2 and show it
             Form2 form2 = new Form2();

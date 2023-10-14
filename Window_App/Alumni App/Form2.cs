@@ -17,12 +17,12 @@ namespace Alumni_App
     public partial class Form2 : Form
     {
 
-       string constring = "";
+        string constring = "";
 
         public Form2()
         {
             InitializeComponent();
-           constring = ReadConfigFile("sqlconf.ini");
+            constring = ReadConfigFile("sqlconf.ini");
             Screen screen = Screen.FromControl(this);
             int screenWidth = screen.WorkingArea.Width;
             int screenHeight = screen.WorkingArea.Height;
@@ -34,14 +34,16 @@ namespace Alumni_App
 
             this.Location = new System.Drawing.Point(left, top);
 
-            this.MinimizeBox = false;
+            this.MaximizeBox = false; // Disable the Maximize button
+            this.FormBorderStyle = FormBorderStyle.FixedSingle; // Disable resizing
+
             BindGrid();
             RefreshDataGridView();
 
 
 
         }
-        private  string ReadConfigFile(string configFile)
+        private string ReadConfigFile(string configFile)
         {
             if (File.Exists(configFile))
             {
@@ -106,7 +108,8 @@ namespace Alumni_App
                     // If the application is still running in the background, force it to exit
                     Environment.Exit(0);
                 }
-                else {
+                else
+                {
                     Application.Exit(); // Close the application's main message loop
 
                     // If the application is still running in the background, force it to exit
@@ -149,7 +152,7 @@ namespace Alumni_App
                 }
             }
         }
-       
+
         private void clicks(object sender, EventArgs e)
         {
             string textBoxText = textBox2.Text;
