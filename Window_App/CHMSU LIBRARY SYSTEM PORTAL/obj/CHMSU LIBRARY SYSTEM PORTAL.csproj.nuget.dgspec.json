@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Daztine\\source\\repos\\CHMSU LIBRARY SYSTEM PORTAL\\CHMSU LIBRARY SYSTEM PORTAL.csproj": {}
+    "C:\\xampp\\htdocs\\Window_App\\CHMSU LIBRARY SYSTEM PORTAL\\CHMSU LIBRARY SYSTEM PORTAL.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Daztine\\source\\repos\\CHMSU LIBRARY SYSTEM PORTAL\\CHMSU LIBRARY SYSTEM PORTAL.csproj": {
+    "C:\\xampp\\htdocs\\Window_App\\CHMSU LIBRARY SYSTEM PORTAL\\CHMSU LIBRARY SYSTEM PORTAL.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Daztine\\source\\repos\\CHMSU LIBRARY SYSTEM PORTAL\\CHMSU LIBRARY SYSTEM PORTAL.csproj",
+        "projectUniqueName": "C:\\xampp\\htdocs\\Window_App\\CHMSU LIBRARY SYSTEM PORTAL\\CHMSU LIBRARY SYSTEM PORTAL.csproj",
         "projectName": "CHMSU LIBRARY SYSTEM PORTAL",
-        "projectPath": "C:\\Users\\Daztine\\source\\repos\\CHMSU LIBRARY SYSTEM PORTAL\\CHMSU LIBRARY SYSTEM PORTAL.csproj",
+        "projectPath": "C:\\xampp\\htdocs\\Window_App\\CHMSU LIBRARY SYSTEM PORTAL\\CHMSU LIBRARY SYSTEM PORTAL.csproj",
         "packagesPath": "C:\\Users\\Daztine\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Daztine\\source\\repos\\CHMSU LIBRARY SYSTEM PORTAL\\obj\\",
+        "outputPath": "C:\\xampp\\htdocs\\Window_App\\CHMSU LIBRARY SYSTEM PORTAL\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
