@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap 4 Larger Modal</title>
+    <!-- Add Bootstrap CSS link here -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<style>
+    /* Custom CSS for smaller table */
+    #myTable {
+        font-size: 14px; /* Decrease the font size */
+    }
+
+    #myTable th, #myTable td {
+        padding: 2px; /* Decrease the padding */
+    }
+    #myTable thead th {
+            background-color: #f2f2f2; /* Background color for table header */
+        }
+    .modal-content {
+            background-color: #f2f2f2; /* Background color for table header */
+        }
+</style>
+<body>
+
+<!-- Button to trigger the modal -->
+<button type="button" class="btn btn-primary">Open Larger Modal</button>
+
+<!-- The Modal -->
+<div class="modal fade" id="myModal">
+    <div class="modal-dialog modal-lg"> <!-- Add 'modal-lg' class to make it larger -->
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="">Fines of John Doe</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table id="myTable" class="table table-striped">
+                      <!-- thead -->
+                      <thead>
+                        <tr>
+                          <th>Fine</th>
+                          <th>Paid</th>
+                          <th>Title</th>
+                          <th>Acc No</th>
+                          <th>Location</th>
+                          <th>Porpose</th>
+                          <th>Due Date</th>
+                          <th>Date Return</th>
+                          <th>Time Return</th>
+                        </tr>
+                      </thead>
+                      <!-- /thead -->
+                      <tbody><tr><td colspan="11">Select book to borrow first</td></tr></tbody>
+                    </table>
+                    </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer justify-content-center">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Add Bootstrap JS and jQuery scripts here -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>
