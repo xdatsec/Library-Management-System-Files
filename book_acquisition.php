@@ -1294,7 +1294,8 @@ function showEmptyRowAtEnd2() {
                     }else if (key === 'Replacedfor') {
                       newRow += '<td> <span id="' + item.AccID + '" class="editable2" name="' + key + '">' + item.Title + '</span></td>';
                     }else if(key =='Title'){
-                      
+                      newRow += '<td style="display:none;" > <span id="' + item.AccID + '" class="editable1" name="' + key + '">' + item[key] + '</span></td>';
+     
                     } else {
                       newRow += '<td> <span id="' + item.AccID + '" class="editable1" name="' + key + '">' + item[key] + '</span></td>';
                     }

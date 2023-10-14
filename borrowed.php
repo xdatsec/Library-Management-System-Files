@@ -97,7 +97,7 @@ tr:not(thead tr):hover {
                   </ol>
                   
                 </nav>
-           >
+           
                 <div class="d-md-flex align-items-md-start">
                   <h1 class="page-title mr-sm-auto"> Borrowed and Returned</h1>
                   <!-- .btn-toolbar -->

@@ -99,8 +99,7 @@ tr:not(thead tr):hover {
                     </li>
                   </ol>
                 </nav>
-           gn-items-md-start">
-                  <h1 class="page-title mr-sm-auto">Alumni</h1>
+                <div class="d-md-flex align-items-md-start">                  <h1 class="page-title mr-sm-auto">Alumni</h1>
                   <!-- .btn-toolbar -->
       
                   <!-- /.btn-toolbar -->
