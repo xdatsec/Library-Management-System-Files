@@ -756,7 +756,7 @@ $('#joint_middlename2').val("");
                      
                     <!-- /.form-group -->
                     <!-- .table -->
-                    <table id="myTable2" class="table">
+                    <table id="myTable2" class="table" style="font-size:12px;">
                       <!-- thead -->
                       <thead>
                         <tr>
@@ -791,7 +791,7 @@ $('#joint_middlename2').val("");
                     <!-- /.form-group -->
                     <!-- .table -->
                     <div class="container">
-    <div class="table-responsive" >
+    <div class="table-responsive" style="font-size:12px;">
         <table class="table table-bordered" id="myTable3" >
             <thead>
                 <tr>
@@ -1129,17 +1129,17 @@ function showEmptyRowAtEnd() {
   const emptyRowHtml = `
   <tr id="emptyRow">
     <td><i class="fas fa-star"></i></td>
-    <td><input data-id='${addcount}' value="0" type="text" name="ItemNo" class="itemno form-control"></td>
-    <td><input data-id='${addcount}' type="text" name="CourseID" class="courseid form-control"></td>
-    <td><input data-id='${addcount}' type="text" name="CopyRightYear" class="cpyear form-control"></td>
-    <td><input data-id='${addcount}' type="text" id="burecieve" name="DateReceived" class="daterecive form-control"></td>
-    <td><input data-id='${addcount}' type="text" name="ISBNNumber" class="isbn form-control"></td>
-    <td><input data-id='${addcount}' type="text" name="EditionNumber" class="editionnumber form-control"></td>
-    <td><input data-id='${addcount}' type="text" name="PurchasePrice" class="pprice form-control"></td>
-    <td><input data-id='${addcount}' type="text" name="Supplier" class="supplier form-control"></td>
-    <td><input data-id='${addcount}' type="text" name="Recommendedby" class="recomend form-control"></td>
-    <td><input data-id='${addcount}' type="text" name="BPages" class="bpages form-control"></td>
-    <td><input data-id='${addcount}' type="text" name="Encoder" class="ed form-control" style="width:120px;" value='<?php echo $username ?>'></td>
+    <td><input data-id='${addcount}' value="0" type="text" name="ItemNo" class="itemno form-control" style="width: 84px;border-radius: 0" ></td>
+    <td><input data-id='${addcount}' type="text" name="CourseID" class="courseid form-control" style="width: 84px;border-radius: 0" ></td>
+    <td><input data-id='${addcount}' type="text" name="CopyRightYear" class="cpyear form-control" style="width: 84px;border-radius: 0" ></td>
+    <td><input data-id='${addcount}' type="text" id="burecieve" name="DateReceived" class="daterecive form-control" style="width: 84px;border-radius: 0" ></td>
+    <td><input data-id='${addcount}' type="text" name="ISBNNumber" class="isbn form-control" style="width: 84px;border-radius: 0" ></td>
+    <td><input data-id='${addcount}' type="text" name="EditionNumber" class="editionnumber form-control" style="width: 84px;border-radius: 0" ></td>
+    <td><input data-id='${addcount}' type="text" name="PurchasePrice" class="pprice form-control" style="width: 84px;border-radius: 0" ></td>
+    <td><input data-id='${addcount}' type="text" name="Supplier" class="supplier form-control" style="width: 84px;border-radius: 0" ></td>
+    <td><input data-id='${addcount}' type="text" name="Recommendedby" class="recomend form-control"  style="width: 84px;border-radius: 0" ></td>
+    <td><input data-id='${addcount}' type="text" name="BPages" class="bpages form-control"  style="width: 84px;border-radius: 0" ></td>
+    <td><input data-id='${addcount}' type="text" name="Encoder" class="ed form-control"  style="width: 84px;border-radius: 0"  value='<?php echo $username ?>'></td>
   </tr>
   `;
 
@@ -1170,22 +1170,22 @@ function showEmptyRowAtEnd2() {
     <td><i class="fas fa-star"></i></td>
 
   
-    <td><input data-id='${addcount2}' value="0" type="text" name="ItemNo" style="width: 84px;" class="itemno1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="AccessionNo"  style="width: 84px;" class="accessionno1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="Copies"  style="width: 84px;" class="copies1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="Location"  style="width: 84px;" class="location1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="BookLocation"  style="width: 84px;" class="booklocation1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="Source"  style="width: 84px;" class="source1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="Donor"  style="width: 84px;" class="donor1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="SubClass1"  style="width: 84px;" class="subclass11 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="SubClass2"  style="width: 84px;" class="subclass21 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="SubClass3"  style="width: 84px;" class="subclass31 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="SubClass4"  style="width: 84px;" class="subclass41 form-control "></td>
-      <td> <select data-id='${addcount2}' name="Replacedfor"  style="width: 200px;" class="replacefor1 form-control"></select></td>
-    <td><input data-id='${addcount2}' value ="In" type="text" name="Remarks"  style="width: 84px;" class="remarks1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="MR Page	"  style="width: 84px;" class="mrpage1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="Status"  style="width: 84px;" value='E' class="status1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="Encoder"  style="width: 84px;" class="encoder1 form-control " style="width:120px;" value='<?php echo $username ?>'></td>
+    <td><input data-id='${addcount2}' value="0" type="text" name="ItemNo" style="width: 84px;border-radius: 0" class="itemno1 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="AccessionNo"  style="width: 84px;border-radius: 0" class="accessionno1 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="Copies"  style="width: 84px;border-radius: 0" class="copies1 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="Location"  style="width: 84px;border-radius: 0" class="location1 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="BookLocation"  style="width: 84px;border-radius: 0" class="booklocation1 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="Source"  style="width: 84px;border-radius: 0" class="source1 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="Donor"  style="width: 84px;border-radius: 0" class="donor1 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="SubClass1"  style="width: 84px;border-radius: 0" class="subclass11 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="SubClass2"  style="width: 84px;border-radius: 0" class="subclass21 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="SubClass3"  style="width: 84px;border-radius: 0" class="subclass31 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="SubClass4"  style="width: 84px;border-radius: 0" class="subclass41 form-control "></td>
+      <td> <select data-id='${addcount2}' name="Replacedfor"  style="width: 200px;border-radius: 0" class="replacefor1 form-control"></select></td>
+    <td><input data-id='${addcount2}' value ="In" type="text" name="Remarks"  style="width: 84px;border-radius: 0" class="remarks1 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="MR Page	"  style="width: 84px;border-radius: 0" class="mrpage1 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="Status"  style="width: 84px;border-radius: 0" value='E' class="status1 form-control "></td>
+    <td><input data-id='${addcount2}' type="text" name="Encoder"  style="width: 84px;border-radius: 0" class="encoder1 form-control " style="width:120px;border-radius: 0" value='<?php echo $username ?>' ></td>
   </tr>
   `;
 
@@ -1301,7 +1301,7 @@ function showEmptyRowAtEnd2() {
                   }
                 }
                 newRow += '</spa></tr>';
-console.log(data);
+
                 $('#myTable3 tbody').append(newRow);
          
             });
@@ -1321,40 +1321,30 @@ console.log(data);
 
 
       $('#myTable2').on('click', 'tr', function() {
-        if(localStorage.getItem("clickon") != null && localStorage.getItem("clickon") =="true"){
-          alert("Please finish the current transaction first or reload this page")
-        }else{
-        var id = $(this).attr('id');
-   
-        if (clickCount > 0) {
+  
+          var id = $(this).attr('id');
+          if (clickCount > 0) {
 
-        }else{
-          clickCount++;
-        
+          }else{
+            clickCount++;
+             if (id === 'emptyRow') {
 
-        if (id === 'emptyRow') {
-         
-        }else{
-          var table = $('#myTable3');
-
-          // Remove all tr elements from the table except for the first row
-          table.find('tr').not(':first').remove();
-        var span = $(this).find('span');
-       
-        // Get the ID of the <span> element
-        var id = span.attr('id');
-        localStorage.setItem("localid", id);
-
-      
-        $.ajax({
-          url: 'getapid=' + id, // Pass the ID in the URL
-          method: 'GET',
-          dataType: 'json',
-          success: function(data) {
-              if (data.length === 0) {
-                var table = $('#myTable3');
-                table.find('tr').not(':first').remove();
-                  $('#myTable3').find('tbody').append('<tr id="no-data-row"><td colspan="100" class="text-center">To add Fill the form above</td></tr>');
+             }else{
+              var table = $('#myTable3');
+              // Remove all tr elements from the table except for the first row
+              table.find('tr').not(':first').remove();
+              var span = $(this).find('span');
+              var id = span.attr('id');
+              localStorage.setItem("localid", id);
+               $.ajax({
+                url: 'getapid=' + id, // Pass the ID in the URL
+                method: 'GET',
+                dataType: 'json',
+                success: function(data) {
+                  if (data.length === 0) {
+                    var table = $('#myTable3');
+                    table.find('tr').not(':first').remove();
+                     $('#myTable3').find('tbody').append('<tr id="no-data-row"><td colspan="100" class="text-center">To add Fill the form above</td></tr>');
      
 
               }
@@ -1404,7 +1394,7 @@ console.log(data);
  
     }
   }
-}
+
       });
       
       

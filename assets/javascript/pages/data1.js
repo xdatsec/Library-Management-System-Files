@@ -182,7 +182,7 @@ function showEmptyRowAtEnd2() {
     <td><input data-id='${addcount2}' value ="In" type="text" name="Remarks"  style="width: 84px;" class="remarks1 form-control "></td>
     <td><input data-id='${addcount2}' type="text" name="MR Page	"  style="width: 84px;" class="mrpage1 form-control "></td>
     <td><input data-id='${addcount2}' type="text" name="Status"  style="width: 84px;" value='E' class="status1 form-control "></td>
-    <td><input data-id='${addcount2}' type="text" name="Encoder"  style="width: 84px;" class="encoder1 form-control " style="width:120px;" value='${cookieValue}'></td>
+    <td><input data-id='${addcount2}' type="text" name="Encoder"  style="width: 84px;" class="encoder1 form-control " style="width:120px;" value='${cookieValue}'  style="border-radius: 0;"  style="border-radius: 0;"></td>
   </tr>
   `;
 
@@ -298,7 +298,7 @@ function showEmptyRowAtEnd2() {
                   }
                 }
                 newRow += '</spa></tr>';
-console.log(data);
+
                 $('#myTable3 tbody').append(newRow);
          
             });
