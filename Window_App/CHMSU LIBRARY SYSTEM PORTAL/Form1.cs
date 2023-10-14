@@ -12,6 +12,19 @@ namespace CHMSU_LIBRARY_SYSTEM_PORTAL
         public Form1()
         {
             InitializeComponent();
+            Screen screen = Screen.FromControl(this);
+            int screenWidth = screen.WorkingArea.Width;
+            int screenHeight = screen.WorkingArea.Height;
+            int formWidth = this.Width;
+            int formHeight = this.Height;
+
+            int left = (screenWidth - formWidth) / 2;
+            int top = (screenHeight - formHeight) / 2;
+
+            this.Location = new System.Drawing.Point(left, top);
+
+            // Set the default state to maximize
+            this.WindowState = FormWindowState.Maximized;
             string url = "";
             string configFileContent = ReadConfigFile("config.ini"); // Provide the path to your config file
             if (string.IsNullOrEmpty(configFileContent))
