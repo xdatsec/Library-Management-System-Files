@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "lSmusaZ1AVx2EON10pdLp5Ot5EqqH96woHwtC0EYmF9JCJNYE86gYxFhz6EcoGxt3uGM6YsuyYX9SESFNaQ16w==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Daztine\\source\\repos\\CHMSU LIBRARY SYSTEM PORTAL\\CHMSU LIBRARY SYSTEM PORTAL.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Daztine\\.nuget\\packages\\microsoft.web.webview2\\1.0.2045.28\\microsoft.web.webview2.1.0.2045.28.nupkg.sha512"
+  ],
+  "logs": []
+}
