@@ -126,4 +126,32 @@ var getMembersAll = {
   }
 };
 
-getMembersAll.init();
+$(document).ready(function() {
+  // Make an AJAX request to www/get/GETALLMEMBERGR
+  $.ajax({
+    url: 'www/get/GETALLALUMNI2',
+    dataType: 'json', // Assumes the response is in JSON format
+    success: function(response) {
+      var tableContainer = $('.table-responsive'); // Get the table container element
+
+      if (JSON.stringify(response) === JSON.stringify([{"data":[]}])) {
+        // Response is empty, add "No data" message
+        tableContainer.html('<p>No data</p>');
+
+        // Set the DOM option for no data
+        var dataTable = $('#myTable').DataTable({
+          dom: '<\'text-muted\'Bi>\n<\'table-responsive\'tr>\n<\'mt-4\'p>',
+          buttons: []
+        });
+      } else {
+        
+        // Initialize getMembersAll
+        getMembersAll.init();
+      }
+    },
+    error: function(xhr, status, error) {
+      console.error("Error fetching data:", error);
+    }
+  });
+});
+

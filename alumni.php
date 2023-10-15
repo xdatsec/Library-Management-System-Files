@@ -809,9 +809,9 @@ $(this).find('.update').focus();
 						},
 						success : function(respone)
 						{
-							$(elem).parent().addClass('editable_t');
+              $(elem).parent().addClass('editable_t');
 							$(elem).parent().html(newValue);
-              $('#myTable').DataTable().ajax.reload();
+              window.location.reload();
     
 						}
 					});

@@ -1,6 +1,7 @@
 {
     "require": {
         "phpoffice/phpword": "^1.1",
-        "phpoffice/phpspreadsheet": "^1.29"
+        "phpoffice/phpspreadsheet": "^1.29",
+        "fzaninotto/faker": "^1.5"
     }
 }

@@ -1,24 +1,23 @@
 'use strict';
 
-
 var getMembersAll = {
-  init: function init() {
+  table: null, // Initialize table as null
 
+  init: function init() {
     this.bindUIActions();
   },
-  bindUIActions: function bindUIActions() {
 
-    // event handlers
+  bindUIActions: function bindUIActions() {
+    // Event handlers
     this.table = this.handleDataTables();
     this.handleSearchRecords();
     this.handleSelecter();
     this.handleClearSelected();
-
-    // add buttons
-
+    // Add other button-related code here
   },
+
   handleDataTables: function handleDataTables() {
-    return $('#myTable').DataTable({
+    var dataTable = $('#myTable').DataTable({
       dom: '<\'text-muted\'Bi>\n        <\'table-responsive\'tr>\n        <\'mt-4\'p>',
       buttons: [],
       language: {
@@ -193,8 +192,12 @@ var getMembersAll = {
               return ' <span id="'+row.id+'" name="TranstoAlumni" class="editable_num2">'+row.TranstoAlumni+ '</span>';
             }
           }]
+  
     });
+
+    return dataTable;
   },
+
   handleSearchRecords: function handleSearchRecords() {
     var self = this;
 
@@ -203,21 +206,24 @@ var getMembersAll = {
       var hasFilter = filterBy !== '';
       var value = $('#table-search').val();
 
-      // clear selected rows
-      if (value.length && (e.type === 'keyup' || e.type === 'change')) {
+      // Clear selected rows
+      if (self.table && value.length && (e.type === 'keyup' || e.type === 'change')) {
         self.clearSelectedRows();
       }
 
-      // reset search term
-      self.table.search('').columns().search('').draw();
+      // Reset search term
+      if (self.table) {
+        self.table.search('').columns().search('').draw();
 
-      if (hasFilter) {
-        self.table.columns(filterBy).search(value).draw();
-      } else {
-        self.table.search(value).draw();
+        if (hasFilter) {
+          self.table.columns(filterBy).search(value).draw();
+        } else {
+          self.table.search(value).draw();
+        }
       }
     });
   },
+
   handleSelecter: function handleSelecter() {
     var self = this;
 
@@ -225,27 +231,28 @@ var getMembersAll = {
       var isChecked = $(this).prop('checked');
       $('input[name="selectedRow[]"]').prop('checked', isChecked);
 
-      // get info
+      // Get info
       self.getSelectedInfo();
     }).on('change', 'input[name="selectedRow[]"]', function () {
       var $selectors = $('input[name="selectedRow[]"]');
       var $selectedRow = $('input[name="selectedRow[]"]:checked').length;
       var prop = $selectedRow === $selectors.length ? 'checked' : 'indeterminate';
 
-      // reset props
+      // Reset props
       $('#check-handle').prop('indeterminate', false).prop('checked', false);
 
       if ($selectedRow) {
         $('#check-handle').prop(prop, true);
       }
 
-      // get info
+      // Get info
       self.getSelectedInfo();
     });
   },
+
   handleClearSelected: function handleClearSelected() {
     var self = this;
-    // clear selected rows
+    // Clear selected rows
     $('#myTable').on('page.dt', function () {
       self.clearSelectedRows();
     });
@@ -253,20 +260,52 @@ var getMembersAll = {
       self.clearSelectedRows();
     });
   },
+
   getSelectedInfo: function getSelectedInfo() {
     var $selectedRow = $('input[name="selectedRow[]"]:checked').length;
     var $info = $('.thead-btn');
     var $badge = $('<span/>').addClass('selected-row-info text-muted pl-1').text($selectedRow + ' selected');
-    // remove existing info
+    // Remove existing info
     $('.selected-row-info').remove();
-    // add current info
+    // Add current info
     if ($selectedRow) {
       $info.prepend($badge);
     }
   },
+
   clearSelectedRows: function clearSelectedRows() {
     $('#check-handle').prop('indeterminate', false).prop('checked', false).trigger('change');
   }
 };
 
-getMembersAll.init();
+$(document).ready(function() {
+  // Make an AJAX request to www/get/GETALLMEMBERGR
+  $.ajax({
+    url: 'www/get/GETALLMEMBERGR',
+    dataType: 'json', // Assumes the response is in JSON format
+    success: function(response) {
+      var tableContainer = $('.table-responsive'); // Get the table container element
+
+      if (JSON.stringify(response) === JSON.stringify([{"data":[]}])) {
+        // Response is empty, add "No data" message
+        tableContainer.html('<p>No data</p>');
+
+        // Set the DOM option for no data
+        var dataTable = $('#myTable').DataTable({
+          dom: '<\'text-muted\'Bi>\n<\'table-responsive\'tr>\n<\'mt-4\'p>',
+          buttons: []
+        });
+      } else {
+        
+        // Initialize getMembersAll
+        getMembersAll.init();
+      }
+    },
+    error: function(xhr, status, error) {
+      console.error("Error fetching data:", error);
+    }
+  });
+});
+
+
+

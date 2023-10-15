@@ -20,7 +20,7 @@ $sectionname='';
 $rowadd = 0;
 $totalrow = 0;
 // Prepare the SELECT statement
-$stmt = $conn->prepare("SELECT * FROM members WHERE TypeId = 7  AND Deleted = 0");
+$stmt = $conn->prepare("SELECT * FROM members WHERE TypeId = 6  AND Deleted = 0");
 
 // Execute the statement
 $stmt->execute();

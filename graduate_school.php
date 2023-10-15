@@ -110,85 +110,7 @@ tr:not(thead tr):hover {
 
       
 
-                <div class="modal fade" id="history" tabindex="-1" role="dialog" aria-labelledby="" aria-hidden="true">
-<div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content rounded-0">
-      <div class="modal-header rounded-0" id="head" style="background-color:#4267B2;color:white;">
-        <h5 class="modal-title" id="myModalLabel">View Mode</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true" style="color:white;">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body" style="
-    height: 335px;
-">
-      <div class="container">
-      <ul class="nav nav-tabs" id="myTab" role="tablist">
-  <li class="nav-item">
-    <a class="nav-link active" id="home-tab" data-toggle="tab" href="#home" role="tab" aria-controls="home" aria-selected="true">Library Member</a>
-  </li>
-  <li class="nav-item">
-    <a class="nav-link" id="proAlle-tab" data-toggle="tab" href="#proAlle" role="tab" aria-controls="proAlle" aria-selected="false">Information</a>
-  </li>
-  <li class="nav-item ml-auto">
-    <div class="input-group" style="margin-top:10px;">
-      <input type="text" class="form-control" id="searchInput" placeholder="Enter Member ID">
-      <div class="input-group-append">
-        <button class="btn btn-primary" id="searchBtn">Search</button>
-      </div>
-    </div>
-  </li>
-</ul>
-
-  <div class="tab-content mt-4" id="myTabContent" style="overflow-y:scroll;z-index:0;height: 245px;">
-    <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-    <p id="memberid" class="mdd badge badge-primary" style="font-size:15px;">MemberID: 1</p><br>
-    <p id="name"  class="mdd badge badge-primary" style="font-size:15px;">Name: <span id="fname">John </span><span id="lastname"> Doe </span><span id="fname">M</span></p><br>
-    <p id="address"  class="mdd badge badge-primary" style="font-size:15px;">Address: </p><br>
-    <p id="ph"  class="mdd badge badge-primary" style="font-size:15px;">Phone Number: </p><br>
-    <p id="type"  class="mdd badge badge-primary" style="font-size:15px;">Type: </p><br>
-    <p id="course"  class="mdd badge badge-primary" style="font-size:15px;">Course: </p><br>
-    <p id="banned"  class="mdd badge badge-primary" style="font-size:15px;">Banned: </p><br>
-    <p id="remarks"  class="mdd badge badge-primary" style="font-size:15px;">Remarks: </p><br>
-    <p id="encoder"  class="mdd badge badge-primary" style="font-size:15px;">Encoder: </p><br>
-    </div>
-    <div class="tab-pane fade" id="proAlle" role="tabpanel" aria-labelledby="proAlle-tab">
-    <p id="namei"  class="mdd badge badge-primary" style="font-size:15px;">Name: </p><br>
-    <p id="scfti"  class="mdd badge badge-primary" style="font-size:15px;">School Year From:<span id="from"></span>To:</span id="to"></span> </p><br>
-    <p id="booksborrowedi"  class="mdd badge badge-primary" style="font-size:15px;">Books Borrowed: </p><br>
-    <p id="bdayi"  class="mdd badge badge-primary" style="font-size:15px;">Books Borrowed: </p><br>
-    <p id="dateni"  class="mdd badge badge-primary" style="font-size:15px;">Date Enlist: </p><br>
-    <p id="dategtadi"  class="mdd badge badge-primary" style="font-size:15px;">Date to Graduate: </p><br>
-    <p id="parentguardian"  class="mdd badge badge-primary" style="font-size:15px;">Parent / Guardian: </p><br>
-    <p id="scofwempi" class="mdd badge badge-primary" style="font-size:15px;">School/Office Where Employed: </p><br>
-    <p id="officeaddi"  class="mdd badge badge-primary" style="font-size:15px;">Office Adress </p><br>
-    <p id="hdschooli"  class="mdd badge badge-primary" style="font-size:15px;">Head of School: </p><br>
-  
-  </div>
-    
-  </div>
-</div>
-
-      </div>
-      <div class="modal-footer" style="z-index:1;">
-      <div class="container">
-  <div class="row">
-    <div class="col-sm">
-      <!--- showing 1-10 of 100 -->
-      <a class="" id="showing" style="text-decoration:none;"></a>
-    </div>
-</div>
-      <!--- showing 1-10 of 100 -->
-
-    <button id="prevBtn" class="btn btn-primary mt-4" style="float:left;">Previous</button>
- 
-    <button id="nextBtn" class="btn btn-primary mt-4 ml-2" style="float:left;">Next</button>
-    
-   
-  </div>
-</div>
-    </div>
-  </div>
+                
 
 
 
@@ -888,9 +810,9 @@ $(this).find('.update').focus();
 						},
 						success : function(respone)
 						{
-							$(elem).parent().addClass('editable_t');
+              $(elem).parent().addClass('editable_t');
 							$(elem).parent().html(newValue);
-              $('#myTable').DataTable().ajax.reload();
+              window.location.reload();
     
 						}
 					});

@@ -890,7 +890,7 @@ $(this).find('.update').focus();
 						{
 							$(elem).parent().addClass('editable_t');
 							$(elem).parent().html(newValue);
-              $('#myTable').DataTable().ajax.reload();
+              window.location.reload();
     
 						}
 					});

@@ -44,7 +44,7 @@ if($type == 0){
 }else if($type == 4){
     $query = "SELECT * FROM members WHERE Deleted = 0 AND TypeId = 4";
 }else if($type == 5){
-    $query = "SELECT * FROM members WHERE Deleted = 0 AND TypeId = 5";
+    $query = "SELECT * FROM members WHERE Deleted = 0 AND TranstoAlumni = 1 OR TypeId = 5 ";
 }else if($type == 6){
     $query = "SELECT * FROM members WHERE Deleted = 0 AND TypeId = 6";
 }else if($type == 7){

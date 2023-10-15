@@ -31,6 +31,10 @@ class ComposerStaticInit0dfbbc2e2597402a72368d3b1b2a1e6b
         array (
             'Laminas\\Escaper\\' => 16,
         ),
+        'F' => 
+        array (
+            'Faker\\' => 6,
+        ),
         'C' => 
         array (
             'Complex\\' => 8,
@@ -48,8 +52,8 @@ class ComposerStaticInit0dfbbc2e2597402a72368d3b1b2a1e6b
         ),
         'Psr\\Http\\Message\\' => 
         array (
-            0 => __DIR__ . '/..' . '/psr/http-message/src',
-            1 => __DIR__ . '/..' . '/psr/http-factory/src',
+            0 => __DIR__ . '/..' . '/psr/http-factory/src',
+            1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
         'Psr\\Http\\Client\\' => 
         array (
@@ -70,6 +74,10 @@ class ComposerStaticInit0dfbbc2e2597402a72368d3b1b2a1e6b
         'Laminas\\Escaper\\' => 
         array (
             0 => __DIR__ . '/..' . '/laminas/laminas-escaper/src',
+        ),
+        'Faker\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/fzaninotto/faker/src/Faker',
         ),
         'Complex\\' => 
         array (

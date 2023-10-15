@@ -101,11 +101,8 @@ tr:not(thead tr):hover {
            
                 <!-- title and toolbar -->
                 <div class="d-md-flex align-items-md-start">
-                  <h1 class="page-title mr-sm-auto"> Inventory</h1>
-                  <a href="return.php" class="btn btn-primary btn-sm" style="margin-left:5px;">Return</a>
-  
-  <a href="borrow.php" class="btn btn-primary btn-sm" style="margin-left:5px;">Borrow</a>
-
+                  <h1 class="page-title mr-sm-auto"> Masterlist of Inventory Collections</h1>
+              
         
 
 </div>
@@ -121,22 +118,7 @@ tr:not(thead tr):hover {
                 <!-- .card -->
                 <section class="card card-fluid">
                   <!-- .card-header -->
-                  <header class="card-header">
-                    <!-- .nav-tabs -->
-                    <ul class="nav nav-tabs card-header-tabs">
-                    <li class="nav-item">
-                        <a class="nav-link active show"  href="returned.php">Returned</a>
-                      </li>
-                      <li class="nav-item">
-                        <a class="nav-link"  href="borrowed.php" id="tab2">Borrowed</a>
-                      </li>
-                    
-
-  
-                      
-                    </ul>
-                      <!-- /.nav-tabs -->
-                  </header>
+             
                   <!-- /.card-header -->
                   <!-- .card-body -->
                   <div class="card-body">
@@ -153,25 +135,7 @@ tr:not(thead tr):hover {
 
                           <select id="filterBy" class="custom-select">
 
-                          <option value="" selected>MemberID</option>
-  <option value="1">Name</option>
-  <option value="2">Acession No</option>
-  <option value="3">Copies</option>
-  <option value="4">Title</option>
-  <option value="5">CallNum1</option>
-  <option value="6">CallNum2</option>
-  <option value="7">Author</option>
-  <option value="8">Subject</option>
-  <option value="9">Location</option>
-  <option value="10">Date Borrowed</option>
-  <option value="11">Due Date</option>
-  <option value="12">Date Returned</option>
-  <option value="13">Time Borrowed</option>
-  <option value="14">Due Time</option>
-  <option value="15">Time Returned</option>
-  <option value="16">Porpose</option>
-  <option value="17">Books Fine</option>
-  <option value="18">Paid</option>
+                          <option value="" selected>Acession No</option>
                 
           
                           </select>
@@ -189,7 +153,7 @@ tr:not(thead tr):hover {
                               <span class="oi oi-magnifying-glass"></span>
                             </span>
                           </div>
-                          <input id="table-search" type="text" class="form-control" placeholder="Search Returned"> </div>
+                          <input id="table-search" type="text" class="form-control" placeholder="Search Inventory"> </div>
                         <!-- /.input-group -->
                       </div>
                       <!-- /.input-group -->
@@ -204,7 +168,10 @@ tr:not(thead tr):hover {
       <form class="form-inline">
         <div class="form-group mr-2">
           <label for="year">Year:</label>
-          <input type="text" class="form-control ml-2" id="year" placeholder="" style="border-radius: 0;">
+          <?php
+$currentYear = date('Y');
+?>
+          <input type="text" class="form-control ml-2" id="year" placeholder="" value ="<?php echo $currentYear; ?>" style="border-radius: 0;">
         </div>
         <div class="form-group flex-grow-1">
           <button type="buttton" class="btn btn-primary" style="border-radius: 0;">Begin new Inventory</button>

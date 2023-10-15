@@ -1,95 +1,126 @@
 
+function showdata(){
+  var table = $('#myTable2').DataTable({
+    dom: '<\'text-muted\'Bi>\n        <\'table-responsive\'tr>\n        <\'mt-4\'p>',
+    paging: false, // Disable paging
+    scrollY: '200px', // Vertical scroll height
+     info: false, 
+     ordering: false,
+  scrollX: true,    // Enable horizontal scrolling
+  scrollCollapse: true,
+    autoWidth: false,
+    ajax: 'www/get/GETALLBOOKSD=' + $('#myTable2').attr('data-id'),
+    deferRender: true,
+    order: [1, 'asc'],
+    language: {
+      zeroRecords: "Please fill the input fields below to add a new row",
+    },
+    
+    columns: [
+      { data: 'IDNo', className: 'col-checker align-middle', orderable: false, searchable: false }, 
+     { data: 'ItemNo', className: 'align-middle' },
+      { data: 'CourseID', className: 'align-middle' }, 
+      { data: 'CopyRightYear', className: 'align-middle' },
+       { data: 'DateReceived', className: 'align-middle' },
+       { data: 'ISBNNumber', className: 'align-middle' },
+        { data: 'EditionNumber', className: 'align-middle' },
+         { data: 'PurchasePrice', className: 'align-middle' }, 
+         { data: 'Supplier', className: 'align-middle' }, 
+         { data: 'Recommendedby', className: 'align-middle' }, 
+         { data: 'BPages', className: 'align-middle' }, 
+         { data: 'Encoder', className: 'align-middle' }],
+    columnDefs: [{
+      targets: 0,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" class="" name="IDNo" class=""></span>';
+      }
+    },{
+      targets: 1,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" class="editable" name="ItemNo" class="">'+row.ItemNo+ '</span>';
+      }
+    }, {
+      targets: 2,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" class="editable" name="CourseID" class="">'+row.CourseID+ '</span>';
+      }
+    }, {
+      targets: 3,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'"  class="editable" name="CopyRightYear" class="">'+row.CopyRightYear+ '</span>';
+      }
+    }, {
+      targets: 4,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" class="editable_date" name="DateReceived" class="">'+row.DateReceived+ '</span>';
+      }
+    }, {
+      targets: 5,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" class="editable" name="ISBNNumber" class="">'+row.ISBNNumber+ '</span>';
+      }
+    }, {
+      targets: 6,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" class="editable" name="EditionNumber" class="">'+row.EditionNumber+ '</span>';
+      }
+    }, {
+      targets: 7,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" class="editable" name="PurchasePrice" class="">'+row.PurchasePrice+ '</span>';
+      }
+    }, {
+      targets: 8,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" class="editable" name="Supplier" class="">'+row.Supplier+ '</span>';
+      }
+    }, {
+      targets: 9,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" class="editable" name="Recommendedby" class="">'+row.Recommendedby+ '</span>';
+      }
+    }, {
+      targets: 10,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" class="editable" name="BPages" class="">'+row.BPages+ '</span>';
+      }
+    }, {
+      targets: 11,
+      render: function render(data, type, row, meta) {
+        return ' <span id="'+row.IDNo+'" name="Encoder" class="">'+row.Encoder+ '</span>';
+      }
+    }]
+  });
+}
 $(document).ready(function () {
-var table = $('#myTable2').DataTable({
-      dom: '<\'text-muted\'Bi>\n        <\'table-responsive\'tr>\n        <\'mt-4\'p>',
-      paging: false, // Disable paging
-      scrollY: '200px', // Vertical scroll height
-       info: false, 
-       ordering: false,
-    scrollX: true,    // Enable horizontal scrolling
-    scrollCollapse: true,
-      autoWidth: false,
-      ajax: 'www/get/GETALLBOOKSD=' + $('#myTable2').attr('data-id'),
-      deferRender: true,
-      order: [1, 'asc'],
-      language: {
-        zeroRecords: "Please fill the input fields below to add a new row",
-      },
-      
-      columns: [
-        { data: 'IDNo', className: 'col-checker align-middle', orderable: false, searchable: false }, 
-       { data: 'ItemNo', className: 'align-middle' },
-        { data: 'CourseID', className: 'align-middle' }, 
-        { data: 'CopyRightYear', className: 'align-middle' },
-         { data: 'DateReceived', className: 'align-middle' },
-         { data: 'ISBNNumber', className: 'align-middle' },
-          { data: 'EditionNumber', className: 'align-middle' },
-           { data: 'PurchasePrice', className: 'align-middle' }, 
-           { data: 'Supplier', className: 'align-middle' }, 
-           { data: 'Recommendedby', className: 'align-middle' }, 
-           { data: 'BPages', className: 'align-middle' }, 
-           { data: 'Encoder', className: 'align-middle' }],
-      columnDefs: [{
-        targets: 0,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" class="" name="IDNo" class=""></span>';
+
+
+
+    $(document).ready(function() {
+      // Make an AJAX request to www/get/GETALLMEMBERGR
+      $.ajax({
+        ajax: 'www/get/GETALLBOOKSD=' + $('#myTable2').attr('data-id'),
+        dataType: 'json', // Assumes the response is in JSON format
+        success: function(response) {
+          var tableContainer = $('.table-responsive'); // Get the table container element
+    
+          if (JSON.stringify(response) === JSON.stringify([{"data":[]}])) {
+            // Response is empty, add "No data" message
+            tableContainer.html('<p>No data</p>');
+    
+            // Set the DOM option for no data
+            var dataTable = $('#myTable2').DataTable({
+              dom: '<\'text-muted\'Bi>\n<\'table-responsive\'tr>\n<\'mt-4\'p>',
+              buttons: []
+            });
+          } else {
+            showdata();
+          }
+        },
+        error: function(xhr, status, error) {
+          console.error("Error fetching data:", error);
         }
-      },{
-        targets: 1,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" class="editable" name="ItemNo" class="">'+row.ItemNo+ '</span>';
-        }
-      }, {
-        targets: 2,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" class="editable" name="CourseID" class="">'+row.CourseID+ '</span>';
-        }
-      }, {
-        targets: 3,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'"  class="editable" name="CopyRightYear" class="">'+row.CopyRightYear+ '</span>';
-        }
-      }, {
-        targets: 4,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" class="editable_date" name="DateReceived" class="">'+row.DateReceived+ '</span>';
-        }
-      }, {
-        targets: 5,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" class="editable" name="ISBNNumber" class="">'+row.ISBNNumber+ '</span>';
-        }
-      }, {
-        targets: 6,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" class="editable" name="EditionNumber" class="">'+row.EditionNumber+ '</span>';
-        }
-      }, {
-        targets: 7,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" class="editable" name="PurchasePrice" class="">'+row.PurchasePrice+ '</span>';
-        }
-      }, {
-        targets: 8,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" class="editable" name="Supplier" class="">'+row.Supplier+ '</span>';
-        }
-      }, {
-        targets: 9,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" class="editable" name="Recommendedby" class="">'+row.Recommendedby+ '</span>';
-        }
-      }, {
-        targets: 10,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" class="editable" name="BPages" class="">'+row.BPages+ '</span>';
-        }
-      }, {
-        targets: 11,
-        render: function render(data, type, row, meta) {
-          return ' <span id="'+row.IDNo+'" name="Encoder" class="">'+row.Encoder+ '</span>';
-        }
-      }]
+      });
     });
 
       // Show input fields when DataTable is empty
