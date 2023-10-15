@@ -33,8 +33,6 @@
             textalu = new Label();
             button1 = new Button();
             textBox2 = new TextBox();
-            textBox3 = new TextBox();
-            textBox4 = new TextBox();
             label1 = new Label();
             button2 = new Button();
             textBox5 = new TextBox();
@@ -81,27 +79,8 @@
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(151, 23);
             textBox2.TabIndex = 4;
-            textBox2.Text = "Enter FirstName";
+            textBox2.Text = "Enter MemberID";
             textBox2.Click += clicks;
-            // 
-            // textBox3
-            // 
-            textBox3.Location = new Point(225, 69);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(165, 23);
-            textBox3.TabIndex = 5;
-            textBox3.Text = "Enter LastName";
-            textBox3.Click += click2;
-            // 
-            // textBox4
-            // 
-            textBox4.Location = new Point(396, 69);
-            textBox4.MaxLength = 1;
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(114, 23);
-            textBox4.TabIndex = 6;
-            textBox4.Text = "Enter MiddleName";
-            textBox4.Click += textBox4_Click;
             // 
             // label1
             // 
@@ -113,7 +92,7 @@
             // 
             // button2
             // 
-            button2.Location = new Point(516, 68);
+            button2.Location = new Point(225, 68);
             button2.Name = "button2";
             button2.Size = new Size(75, 23);
             button2.TabIndex = 8;
@@ -151,8 +130,6 @@
             Controls.Add(textBox5);
             Controls.Add(button2);
             Controls.Add(label1);
-            Controls.Add(textBox4);
-            Controls.Add(textBox3);
             Controls.Add(textBox2);
             Controls.Add(button1);
             Controls.Add(textalu);
@@ -171,8 +148,6 @@
         private Label textalu;
         private Button button1;
         private TextBox textBox2;
-        private TextBox textBox3;
-        private TextBox textBox4;
         private Label label1;
         private Button button2;
         private TextBox textBox5;

@@ -241,7 +241,7 @@ tr:not(thead tr):hover {
                       <div class="input-group input-group-alt">
                         <!-- .input-group-prepend -->
                         <div class="input-group-prepend">
-                        <select id="AllterBy" class="custom-select">
+                          <select id="filterBy" class="custom-select">
                             <option value='' selected>All </option>
                             <option value="1">MemberID</option>
                             <option value="2">LastName</option>

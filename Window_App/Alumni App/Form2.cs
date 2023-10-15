@@ -156,7 +156,7 @@ namespace Alumni_App
         private void clicks(object sender, EventArgs e)
         {
             string textBoxText = textBox2.Text;
-            if (textBoxText == "Enter FirstName")
+            if (textBoxText == "Enter MemberID")
             {
                 textBox2.Text = "";
             }
@@ -167,32 +167,8 @@ namespace Alumni_App
 
         }
 
-        private void click2(object sender, EventArgs e)
-        {
-            string textBoxText = textBox3.Text;
-            if (textBoxText == "Enter LastName")
-            {
-                textBox3.Text = "";
-            }
-            else
-            {
 
-            }
-        }
-
-        private void textBox4_Click(object sender, EventArgs e)
-        {
-            string textBoxText = textBox4.Text;
-            if (textBoxText == "Enter MiddleName")
-            {
-                textBox4.Text = "";
-            }
-            else
-            {
-
-            }
-
-        }
+  
         private void RefreshDataGridView()
         {
             using (MySqlConnection con = new MySqlConnection(constring))
@@ -226,51 +202,80 @@ namespace Alumni_App
                     connection.Open();
 
                     // Get data from TextBox controls
-                    string firstname = textBox2.Text;
-                    string lastname = textBox3.Text;
-                    string middlename = textBox4.Text;
+                    string memberid = textBox2.Text;
+                    string firstname, lastname, middlename;
 
-                    // Check if a record with the same FirstName, LastName, and MiddleName already exists
-                    string checkQuery = "SELECT COUNT(*) FROM alumni WHERE FirstName = @FirstName AND LastName = @LastName AND MiddleName = @MiddleName";
+                    // Check if a record with the same MEMBERID exists in the MEMBERS table
+                    string checkMemberQuery = "SELECT FirstName, LastName, MiddleName FROM members WHERE MemberID = @MemberID ";
 
-                    using (MySqlCommand checkCmd = new MySqlCommand(checkQuery, connection))
+                    using (MySqlCommand checkMemberCmd = new MySqlCommand(checkMemberQuery, connection))
                     {
-                        checkCmd.Parameters.AddWithValue("@FirstName", firstname);
-                        checkCmd.Parameters.AddWithValue("@LastName", lastname);
-                        checkCmd.Parameters.AddWithValue("@MiddleName", middlename);
+                        checkMemberCmd.Parameters.AddWithValue("@MemberID", memberid);
 
-                        int existingRecords = Convert.ToInt32(checkCmd.ExecuteScalar());
+                        using (MySqlDataReader reader = checkMemberCmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                firstname = reader.GetString("FirstName");
+                                lastname = reader.GetString("LastName");
+                                middlename = reader.GetString("MiddleName");
+                            }
+                            else
+                            {
+                                MessageBox.Show("No member with the provided MemberID found.");
+                                return; // Exit the method if no member is found
+                            }
+                        }
+                    }
+
+                    // Check if a record with the same FirstName, LastName, and MiddleName already exists in the ALUMNI table
+                    string checkAlumniQuery = "SELECT COUNT(*) FROM alumni WHERE FirstName = @FirstName AND LastName = @LastName AND MiddleName = @MiddleName";
+
+                    using (MySqlCommand checkAlumniCmd = new MySqlCommand(checkAlumniQuery, connection))
+                    {
+                        checkAlumniCmd.Parameters.AddWithValue("@FirstName", firstname);
+                        checkAlumniCmd.Parameters.AddWithValue("@LastName", lastname);
+                        checkAlumniCmd.Parameters.AddWithValue("@MiddleName", middlename);
+
+                        int existingRecords = Convert.ToInt32(checkAlumniCmd.ExecuteScalar());
 
                         if (existingRecords > 0)
                         {
-                            MessageBox.Show("A record with the same FirstName, LastName, and MiddleName already exists.");
+                            MessageBox.Show("A record with the same FirstName, LastName, and MiddleName already exists in the ALUMNI table.");
                         }
                         else
                         {
-                            // Define the SQL insert statement
-                            string insertQuery = "INSERT INTO alumni (FirstName, LastName, MiddleName) VALUES (@FirstName, @LastName, @MiddleName)";
+                            // Define the SQL insert statement for ALUMNI table
+                            string insertAlumniQuery = "INSERT INTO alumni (FirstName, LastName, MiddleName) VALUES (@FirstName, @LastName, @MiddleName)";
 
-                            // Create a MySqlCommand to execute the SQL query
-                            using (MySqlCommand cmd = new MySqlCommand(insertQuery, connection))
+                            // Create a MySqlCommand to execute the SQL insert query for ALUMNI table
+                            using (MySqlCommand insertAlumniCmd = new MySqlCommand(insertAlumniQuery, connection))
                             {
-                                cmd.Parameters.AddWithValue("@FirstName", firstname);
-                                cmd.Parameters.AddWithValue("@LastName", lastname);
-                                cmd.Parameters.AddWithValue("@MiddleName", middlename);
+                                insertAlumniCmd.Parameters.AddWithValue("@FirstName", firstname);
+                                insertAlumniCmd.Parameters.AddWithValue("@LastName", lastname);
+                                insertAlumniCmd.Parameters.AddWithValue("@MiddleName", middlename);
 
-                                // Execute the insert query
-                                int rowsAffected = cmd.ExecuteNonQuery();
+                                // Execute the insert query for ALUMNI table
+                                int rowsAffected = insertAlumniCmd.ExecuteNonQuery();
 
                                 if (rowsAffected > 0)
                                 {
-                                    MessageBox.Show("Record inserted successfully.");
+                                    // Update the MEMBERS table to indicate the transfer to ALUMNI
+                                    string updateMemberQuery = "UPDATE members SET TranstoAlumni = 1 WHERE MemberID = @MemberID";
+
+                                    using (MySqlCommand updateMemberCmd = new MySqlCommand(updateMemberQuery, connection))
+                                    {
+                                        updateMemberCmd.Parameters.AddWithValue("@MemberID", memberid);
+                                        updateMemberCmd.ExecuteNonQuery();
+                                    }
+
+                                    MessageBox.Show("Done");
                                     RefreshDataGridView();
-                                    textBox2.Text = "Enter FirstName";
-                                    textBox3.Text = "Enter LastName";
-                                    textBox4.Text = "Enter MiddleName";
+                                    textBox2.Text = "Enter MemberID";
                                 }
                                 else
                                 {
-                                    MessageBox.Show("Insert failed. Duplicate Data!");
+                                    MessageBox.Show("Insert in ALUMNI failed. Duplicate Data!");
                                 }
                             }
                         }
@@ -281,11 +286,8 @@ namespace Alumni_App
                     MessageBox.Show("An error occurred: " + ex.Message);
                 }
             }
-
-
-
-
         }
+
 
         private void button3_Click(object sender, EventArgs e)
         {
@@ -350,12 +352,42 @@ namespace Alumni_App
                 {
                     int rowIndex = dataGridView1.SelectedRows[0].Index;
                     int idToDelete = (int)dataGridView1.Rows[rowIndex].Cells["AlumniID"].Value;
+                    string firstname = dataGridView1.Rows[rowIndex].Cells["FirstName"].Value.ToString();
+                    string lastname = dataGridView1.Rows[rowIndex].Cells["LastName"].Value.ToString();
+                    string middlename = dataGridView1.Rows[rowIndex].Cells["MiddleName"].Value.ToString();
 
                     using (MySqlConnection connection = new MySqlConnection(constring))
                     {
                         connection.Open();
-                        string deleteQuery = "DELETE FROM alumni WHERE AlumniID  = @ID";
 
+                        // Check if the record exists in the MEMBERS table
+                        string checkMemberQuery = "SELECT MemberID FROM members WHERE FirstName = @FirstName AND LastName = @LastName AND MiddleName = @MiddleName";
+                        using (MySqlCommand checkMemberCmd = new MySqlCommand(checkMemberQuery, connection))
+                        {
+                            checkMemberCmd.Parameters.AddWithValue("@FirstName", firstname);
+                            checkMemberCmd.Parameters.AddWithValue("@LastName", lastname);
+                            checkMemberCmd.Parameters.AddWithValue("@MiddleName", middlename);
+
+                            object memberId = checkMemberCmd.ExecuteScalar();
+
+                            if (memberId != null)
+                            {
+                                // Update the MEMBERS table to set TranstoAlumni to 0
+                                string updateMemberQuery = "UPDATE members SET TranstoAlumni = 0 WHERE MemberID = @MemberID";
+                                using (MySqlCommand updateMemberCmd = new MySqlCommand(updateMemberQuery, connection))
+                                {
+                                    updateMemberCmd.Parameters.AddWithValue("@MemberID", memberId);
+                                    updateMemberCmd.ExecuteNonQuery();
+                                }
+                            }
+                            else
+                            {
+                              
+                            }
+                        }
+
+                        // Delete the record from the ALUMNI table
+                        string deleteQuery = "DELETE FROM alumni WHERE AlumniID = @ID";
                         using (MySqlCommand cmd = new MySqlCommand(deleteQuery, connection))
                         {
                             cmd.Parameters.AddWithValue("@ID", idToDelete);
@@ -379,6 +411,7 @@ namespace Alumni_App
                 MessageBox.Show("Please select a record to delete.");
             }
         }
+
 
 
         private void textBox5_Click(object sender, EventArgs e)
